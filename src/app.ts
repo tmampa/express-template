@@ -12,11 +12,6 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 app.use('/', indexRouter);
 
-app.get('/todos', async (req: Request, res: Response) => {
-    const users = await prisma.todo.findMany();
-    res.json(users);
-});
-
 // Async error handling middleware (Express 5 feature)
 app.use(async (err: Error, req: Request, res: Response, next: NextFunction) => {
     console.error(err.stack);

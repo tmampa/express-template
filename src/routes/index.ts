@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { asyncHandler } from '../middleware/asyncHandler';
+import { todoRouter } from './todo.routes';
 
 const router = Router();
 
@@ -11,5 +12,8 @@ router.get('/', asyncHandler(async (req: Request, res: Response) => {
 router.get('/health', (req: Request, res: Response) => {
     res.json({ status: 'OK', timestamp: new Date().toISOString() });
 });
+
+// Mount todo routes
+router.use('/todos', todoRouter);
 
 export { router };
